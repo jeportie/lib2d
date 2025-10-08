@@ -28,6 +28,10 @@ export default class Point extends Coord {
         return new Point(x, y);
     }
 
+    clone() {
+        return new Point(this.x, this.y);
+    }
+
     /**
      * Translates this point by the given vector, modifying this instance.
      * @param {Vector} vector - The translation vector.
