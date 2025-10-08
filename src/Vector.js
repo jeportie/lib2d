@@ -61,6 +61,22 @@ export default class Vector extends Coord {
         return new Vector(-this.x, this.y);
     }
 
+    /** Create a new unit vector from an angle (in radians) */
+    static fromAngle(angle) {
+        return new Vector(Math.cos(angle), Math.sin(angle));
+    }
+
+    /** Rotate this vector (mutating) */
+    rotateSelf(angleRad) {
+        const cos = Math.cos(angleRad);
+        const sin = Math.sin(angleRad);
+        const x = this.x * cos - this.y * sin;
+        const y = this.x * sin + this.y * cos;
+        this.x = x;
+        this.y = y;
+        return this;
+    }
+
     /**
      * Rotates the vector by a given angle around the origin.
      * @param {number} angleRad - The rotation angle in radians.
